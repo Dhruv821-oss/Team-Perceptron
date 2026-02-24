@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard - IT Support</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="header">
+    <h2>Dashboard</h2>
+    <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+</div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <h2>IT Support Assistant</h2>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+
+    <div class="container">
+
+        <!-- ========================= -->
+        <!-- RAISE NEW TICKET SECTION -->
+        <!-- ========================= -->
+        <section class="card">
+            <h3>Raise New Ticket</h3>
+
+            <form id="ticketForm">
+
+                <label>Issue Description</label>
+                <textarea id="description" required></textarea>
+
+                <label>Category</label>
+                <select id="category">
+                    <option>Login Issue</option>
+                    <option>Network Issue</option>
+                    <option>Software Error</option>
+                    <option>Access Problem</option>
+                </select>
+
+                <label>Priority</label>
+                <select id="priority">
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                </select>
+
+                <button type="submit">Submit Ticket</button>
+            </form>
+
+            <p id="ticketMsg"></p>
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SUGGESTED RESOLUTIONS -->
+        <!-- ========================= -->
+        <section class="card">
+            <h3>Suggested Solutions</h3>
+
+            <div id="suggestionsContainer">
+                <!-- suggestions will be inserted dynamically -->
+            </div>
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- MY TICKETS -->
+        <!-- ========================= -->
+        <section class="card">
+            <h3>My Tickets</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ticketTable">
+                    <!-- tickets inserted dynamically -->
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+
+
+    <!-- JS -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+checkAuth("user");
+</script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
